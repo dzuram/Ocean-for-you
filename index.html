@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Океан и косатки</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            transition: background 1s;
+            background: linear-gradient(to top, #001f3f, #0074D9);
+        }
+
+        /* Океан */
+        .ocean {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Волны */
+        .wave {
+            position: absolute;
+            width: 200%;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            bottom: 0;
+            animation: waveMove 10s linear infinite;
+        }
+
+        .wave:nth-child(2) {
+            bottom: 20px;
+            animation-duration: 12s;
+            opacity: 0.2;
+        }
+
+        @keyframes waveMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Косатки */
+        .orca {
+            position: absolute;
+            width: 120px;
+            animation: swim 15s linear infinite;
+        }
+
+        .orca:nth-child(2) {
+            animation-duration: 20s;
+            width: 100px;
+            top: 60%;
+        }
+
+        .orca:nth-child(3) {
+            animation-duration: 18s;
+            width: 90px;
+            top: 40%;
+        }
+
+        @keyframes swim {
+            0% { left: -150px; top: 50%; transform: scaleX(1); }
+            50% { left: 50%; top: 40%; transform: scaleX(1); }
+            100% { left: 100%; top: 30%; transform: scaleX(-1); }
+        }
+
+        /* Кнопка */
+        .button {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #ff69b4;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        .button:hover {
+            background-color: #ff85c1;
+        }
+    </style>
+</head>
+<body>
+    <div class="ocean">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/70/Killerwhale.png" alt="косатка" class="orca">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/70/Killerwhale.png" alt="косатка" class="orca">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/70/Killerwhale.png" alt="косатка" class="orca">
+        <button class="button">Погружаемся в океан 🌊</button>
+    </div>
+
+    <audio id="oceanSound" src="https://www.soundjay.com/nature/ocean-waves-1.mp3"></audio>
+
+    <script>
+        const button = document.querySelector('.button');
+        const body = document.body;
+        const oceanSound = document.getElementById('oceanSound');
+
+        button.addEventListener('click', () => {
+            // Воспроизвести звук океана
+            oceanSound.play();
+
+            // Меняем фон на более светлый для "дня"
+            body.style.background = 'linear-gradient(to top, #0074D9, #00BFFF)';
+
+            // Через 5 секунд возвращаем обратно
+            setTimeout(() => {
+                body.style.background = 'linear-gradient(to top, #001f3f, #0074D9)';
+            }, 5000);
+        });
+    </script>
+</body>
+  </html>l
